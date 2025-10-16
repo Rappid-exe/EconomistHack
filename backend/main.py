@@ -125,7 +125,6 @@ async def generate_script(request: PodcastScriptRequest):
         from langchain_chroma import Chroma
         from langchain_google_vertexai import VertexAIEmbeddings, ChatVertexAI
         from langchain.prompts import PromptTemplate
-        from langchain.chains import LLMChain
         
         # Initialize components
         GCP_PROJECT_ID = os.getenv("GCP_PROJECT_ID", "hackathon-team-473920-6")
@@ -141,8 +140,8 @@ async def generate_script(request: PodcastScriptRequest):
             project=GCP_PROJECT_ID,
             location=GCP_REGION,
             model_name="gemini-2.5-flash",
-            temperature=0.1,
-            max_output_tokens=1024,
+            temperature=0.7,
+            max_output_tokens=8192,
         )
         
         # Load vector store with correct path
@@ -156,11 +155,18 @@ async def generate_script(request: PodcastScriptRequest):
         # Retrieve relevant documents
         docs = vectorstore.similarity_search(request.query, k=request.num_sources)
         
-        # Combine retrieved content
-        context = "\n\n".join([
-            f"Source: {doc.metadata.get('title', 'Unknown')}\n{doc.page_content[:500]}"
-            for doc in docs
-        ])
+        # Check if we have documents
+        if not docs or len(docs) == 0:
+            print("WARNING: No documents found in vector store. Using query-based generation.")
+            # Generate content based on query alone
+            context = f"Generate content about: {request.query}"
+        else:
+            # Combine retrieved content
+            context = "\n\n".join([
+                f"Source: {doc.metadata.get('title', 'Unknown')}\n{doc.page_content[:500]}"
+                for doc in docs
+            ])
+            print(f"Retrieved {len(docs)} documents from vector store")
         
         # Create podcast script prompt
         script_prompt = PromptTemplate(
@@ -184,9 +190,25 @@ Do not include speaker labels or sound effects - just the narrative text.
 Script:"""
         )
         
-        # Generate script
-        chain = LLMChain(llm=llm, prompt=script_prompt)
-        script = chain.run(context=context, query=request.query)
+        # Generate script using modern syntax
+        chain = script_prompt | llm
+        result = chain.invoke({"context": context, "query": request.query})
+        
+        print(f"DEBUG: Result type: {type(result)}")  # Debug
+        print(f"DEBUG: Result attributes: {dir(result)}")  # Debug
+        print(f"DEBUG: Result repr: {repr(result)[:200]}")  # Debug
+        
+        # Extract text from result
+        if hasattr(result, 'content'):
+            script = result.content
+            print(f"DEBUG: Extracted from .content attribute")
+        else:
+            script = str(result)
+            print(f"DEBUG: Converted to string")
+        
+        print(f"Generated script length: {len(script)} characters")  # Debug log
+        if len(script) > 0:
+            print(f"Script preview: {script[:200]}...")  # Show first 200 chars
         
         # Prepare sources
         sources = [
@@ -279,7 +301,6 @@ async def generate_questions(request: QuestionsRequest):
     try:
         from query_vertex_MMR import llm
         from langchain.prompts import PromptTemplate
-        from langchain.chains import LLMChain
         
         # Create questions prompt
         questions_prompt = PromptTemplate(
@@ -300,9 +321,15 @@ Format: Return only the questions, numbered 1, 2, 3, etc.
 Questions:"""
         )
         
-        # Generate questions
-        chain = LLMChain(llm=llm, prompt=questions_prompt)
-        questions_text = chain.run(script=request.script, num_questions=request.num_questions)
+        # Generate questions using modern syntax
+        chain = questions_prompt | llm
+        result = chain.invoke({"script": request.script, "num_questions": request.num_questions})
+        
+        # Extract text from result
+        if hasattr(result, 'content'):
+            questions_text = result.content
+        else:
+            questions_text = str(result)
         
         # Parse questions
         questions = [

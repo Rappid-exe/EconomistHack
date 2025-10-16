@@ -103,21 +103,22 @@ export default function GeneratePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-white flex items-center justify-center p-4">
       <div className="max-w-2xl w-full">
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-12 text-center">
+        <div className="bg-white border-4 border-black shadow-xl p-12 text-center">
           {error ? (
             <>
               <div className="text-6xl mb-6">❌</div>
-              <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-4">
+              <h2 className="text-3xl font-serif font-bold text-[#E3120B] mb-4" style={{ fontFamily: 'Georgia, serif' }}>
                 Generation Failed
               </h2>
-              <p className="text-slate-600 dark:text-slate-300 mb-8">
+              <p className="text-gray-700 mb-8 font-serif" style={{ fontFamily: 'Georgia, serif' }}>
                 {error}
               </p>
               <button
                 onClick={() => router.push('/')}
-                className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="px-8 py-3 bg-black text-white border-2 border-black hover:bg-gray-800 transition-colors font-serif"
+                style={{ fontFamily: 'Georgia, serif' }}
               >
                 Try Again
               </button>
@@ -130,26 +131,26 @@ export default function GeneratePage() {
               </div>
 
               {/* Status */}
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+              <h2 className="text-3xl font-serif font-bold text-black mb-4" style={{ fontFamily: 'Georgia, serif' }}>
                 {status}
               </h2>
 
               {/* Progress Bar */}
-              <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-4 mb-8 overflow-hidden">
+              <div className="w-full bg-gray-200 border-2 border-black h-6 mb-8 overflow-hidden">
                 <div
-                  className="bg-gradient-to-r from-blue-600 to-blue-700 h-full transition-all duration-500 ease-out"
+                  className="bg-[#E3120B] h-full transition-all duration-500 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>
 
               {/* Progress Percentage */}
-              <p className="text-slate-600 dark:text-slate-400 text-lg font-semibold">
+              <p className="text-black text-2xl font-serif font-bold" style={{ fontFamily: 'Georgia, serif' }}>
                 {progress}%
               </p>
 
               {/* Tip */}
-              <p className="mt-8 text-sm text-slate-500 dark:text-slate-400">
-                💡 Tip: This usually takes 1-2 minutes
+              <p className="mt-8 text-sm text-gray-700 font-serif" style={{ fontFamily: 'Georgia, serif' }}>
+                This usually takes 1-2 minutes
               </p>
             </>
           )}

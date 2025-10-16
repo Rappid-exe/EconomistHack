@@ -59,26 +59,29 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+    <div className="min-h-screen bg-white">
       <div className="container mx-auto px-4 py-12 max-w-4xl">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-slate-900 dark:text-white mb-4">
-            Your Personal Economist Podcast
+        <div className="text-center mb-12 border-b-4 border-[#E3120B] pb-8">
+          <h1 className="text-6xl font-serif font-bold text-black mb-4" style={{ fontFamily: 'Georgia, serif' }}>
+            The Economist
           </h1>
-          <p className="text-xl text-slate-600 dark:text-slate-300">
-            AI-powered podcasts tailored to your interests, powered by The Economist
+          <h2 className="text-3xl font-serif text-black mb-2" style={{ fontFamily: 'Georgia, serif' }}>
+            Your Personal Podcast
+          </h2>
+          <p className="text-lg text-gray-700 font-serif" style={{ fontFamily: 'Georgia, serif' }}>
+            AI-powered audio tailored to your interests
           </p>
         </div>
 
         {/* Main Card */}
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8">
+        <div className="bg-white border-2 border-black shadow-lg p-8">
           {/* Step 1: Select Interests */}
           <div className="mb-8">
-            <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-4">
+            <h2 className="text-3xl font-serif font-bold text-black mb-4" style={{ fontFamily: 'Georgia, serif' }}>
               What interests you?
             </h2>
-            <p className="text-slate-600 dark:text-slate-300 mb-6">
+            <p className="text-gray-700 mb-6 font-serif" style={{ fontFamily: 'Georgia, serif' }}>
               Select topics you'd like to hear about
             </p>
             
@@ -87,11 +90,12 @@ export default function Home() {
                 <button
                   key={interest}
                   onClick={() => toggleInterest(interest)}
-                  className={`px-4 py-3 rounded-lg font-medium transition-all ${
+                  className={`px-4 py-3 border-2 font-serif transition-all ${
                     interests.includes(interest)
-                      ? 'bg-blue-600 text-white shadow-lg scale-105'
-                      : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+                      ? 'bg-[#E3120B] text-white border-[#E3120B] shadow-lg'
+                      : 'bg-white text-black border-black hover:bg-gray-100'
                   }`}
+                  style={{ fontFamily: 'Georgia, serif' }}
                 >
                   {interest}
                 </button>
@@ -106,11 +110,13 @@ export default function Home() {
                 onChange={(e) => setCurrentInterest(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && addCustomInterest()}
                 placeholder="Add custom interest..."
-                className="flex-1 px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-slate-700 dark:text-white"
+                className="flex-1 px-4 py-2 border-2 border-black focus:ring-2 focus:ring-[#E3120B] focus:border-[#E3120B] font-serif text-gray-900"
+                style={{ fontFamily: 'Georgia, serif' }}
               />
               <button
                 onClick={addCustomInterest}
-                className="px-6 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors"
+                className="px-6 py-2 bg-black text-white border-2 border-black hover:bg-gray-800 transition-colors font-serif"
+                style={{ fontFamily: 'Georgia, serif' }}
               >
                 Add
               </button>
@@ -120,19 +126,20 @@ export default function Home() {
           {/* Selected Interests */}
           {interests.length > 0 && (
             <div className="mb-8">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">
+              <h3 className="text-xl font-serif font-bold text-black mb-3" style={{ fontFamily: 'Georgia, serif' }}>
                 Selected Topics ({interests.length})
               </h3>
               <div className="flex flex-wrap gap-2">
                 {interests.map((interest) => (
                   <span
                     key={interest}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#E3120B] text-white border-2 border-[#E3120B] font-serif"
+                    style={{ fontFamily: 'Georgia, serif' }}
                   >
                     {interest}
                     <button
                       onClick={() => toggleInterest(interest)}
-                      className="hover:text-blue-600 dark:hover:text-blue-400"
+                      className="hover:text-gray-200 font-bold text-xl"
                     >
                       ×
                     </button>
@@ -144,14 +151,15 @@ export default function Home() {
 
           {/* Additional Context */}
           <div className="mb-8">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">
+            <h3 className="text-xl font-serif font-bold text-black mb-3" style={{ fontFamily: 'Georgia, serif' }}>
               Any specific focus? (Optional)
             </h3>
             <textarea
               value={additionalContext}
               onChange={(e) => setAdditionalContext(e.target.value)}
               placeholder="E.g., 'Focus on recent developments' or 'Explain like I'm new to this topic'"
-              className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-slate-700 dark:text-white resize-none"
+              className="w-full px-4 py-3 border-2 border-black focus:ring-2 focus:ring-[#E3120B] focus:border-[#E3120B] resize-none font-serif text-gray-900"
+              style={{ fontFamily: 'Georgia, serif' }}
               rows={3}
             />
           </div>
@@ -160,38 +168,39 @@ export default function Home() {
           <button
             onClick={handleGenerate}
             disabled={loading || interests.length === 0}
-            className="w-full py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white text-lg font-semibold rounded-lg hover:from-blue-700 hover:to-blue-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl"
+            className="w-full py-4 bg-[#E3120B] text-white text-xl font-serif font-bold border-2 border-[#E3120B] hover:bg-[#C10F09] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl"
+            style={{ fontFamily: 'Georgia, serif' }}
           >
             {loading ? 'Preparing...' : 'Generate My Podcast'}
           </button>
         </div>
 
         {/* Features */}
-        <div className="mt-12 grid md:grid-cols-3 gap-6 text-center">
-          <div className="p-6">
+        <div className="mt-12 grid md:grid-cols-3 gap-6 text-center border-t-2 border-black pt-8">
+          <div className="p-6 border-2 border-black bg-white">
             <div className="text-4xl mb-3">🎙️</div>
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+            <h3 className="font-serif font-bold text-black mb-2 text-lg" style={{ fontFamily: 'Georgia, serif' }}>
               AI-Powered
             </h3>
-            <p className="text-slate-600 dark:text-slate-400 text-sm">
+            <p className="text-gray-700 text-sm font-serif" style={{ fontFamily: 'Georgia, serif' }}>
               Content synthesized from The Economist's articles and podcasts
             </p>
           </div>
-          <div className="p-6">
+          <div className="p-6 border-2 border-black bg-white">
             <div className="text-4xl mb-3">⚡</div>
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+            <h3 className="font-serif font-bold text-black mb-2 text-lg" style={{ fontFamily: 'Georgia, serif' }}>
               Fast Generation
             </h3>
-            <p className="text-slate-600 dark:text-slate-400 text-sm">
+            <p className="text-gray-700 text-sm font-serif" style={{ fontFamily: 'Georgia, serif' }}>
               Your personalized podcast ready in under 2 minutes
             </p>
           </div>
-          <div className="p-6">
+          <div className="p-6 border-2 border-black bg-white">
             <div className="text-4xl mb-3">🧠</div>
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+            <h3 className="font-serif font-bold text-black mb-2 text-lg" style={{ fontFamily: 'Georgia, serif' }}>
               Learn & Reflect
             </h3>
-            <p className="text-slate-600 dark:text-slate-400 text-sm">
+            <p className="text-gray-700 text-sm font-serif" style={{ fontFamily: 'Georgia, serif' }}>
               Reflection questions to help you retain key insights
             </p>
           </div>
