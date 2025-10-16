@@ -1,0 +1,226 @@
+ The Economist AI Hackathon Starter Kit
+A collaboration between The Economist AI Lab, Google, and ElevenLabs
+
+Python
+LangChain
+ChromaDB
+VertexAI
+License: Proprietary
+
+🧭 Overview
+Welcome to The Economist AI Hackathon — a collaboration between The Economist AI Lab, Google, and ElevenLabs exploring how AI can transform audio and journalism.
+
+This repository provides your starter environment.
+You'll find a pre-built Retrieval-Augmented Generation (RAG) pipeline that lets you skip the heavy preprocessing and start building intelligent, creative applications.
+
+🧰 What's Inside
+🧠 Pre-built Vector Database:
+A ready-to-query ChromaDB index containing Economist articles and podcast transcripts from September 2025, embedded using Vertex AI's text-embedding-004 model.
+
+Chunking Strategy: 1500 characters per chunk with 150-character overlap
+Content Types: Full podcast transcripts where available, article text, and podcast title+description fallbacks
+Metadata: Each chunk includes source type, title, publication date, and parent document ID
+💡 Experiment-Friendly Design:
+The dataset is intentionally small enough for you to experiment freely — try your own chunking strategies, re-embed sections with different models, or test prompt variations to see how retrieval quality changes.
+
+📦 Extended Dataset Access (GCP Bucket):
+A larger dataset — including the full article and podcast CSVs, and selected audio .mp3 files — is hosted securely in a private Google Cloud Storage bucket.
+You'll receive temporary credentials to access it once your NDA is signed and your Google Cloud identity has been linked to the hackathon project.
+
+Important:
+
+This data is proprietary and must not be downloaded, shared, or redistributed outside the event
+All access is read-only and logged
+You may use the data to build, query, and prototype during the hackathon, but not to retrain models or re-host content externally
+🤖 Query Engine:
+src/query_vertexAI.py shows how to retrieve relevant passages and query using Gemini — you can extend it into your own RAG or conversational agent.
+
+🔄 Rebuild Tools:
+src/run_chroma_google.py allows you to rebuild the vector store with your own chunking parameters and experiment with different embedding strategies.
+
+🔧 Built with Industry-Standard Tools:
+LangChain | ChromaDB | Vertex AI | Python 3.10+ | Gemini 2.5 Flash
+
+📋 Prerequisites
+Before you begin, ensure you have:
+
+Python 3.10 or higher installed
+Google Cloud Account with access to Vertex AI
+Google Cloud SDK (gcloud CLI) installed (Installation Guide)
+Git installed
+Project ID: An assigned project ID for your team
+NDA signed and GCP identity linked to the hackathon project
+🚀 Quick Start
+1️⃣ Clone the repository
+git clone https://github.com/econ-hackathon2025/starter-repo.git
+cd econ-hackathon-starter
+2️⃣ Set up your environment
+Create and activate a virtual environment or setup uv:
+
+# Create virtual environment
+python3 -m venv venv
+
+# Activate it
+# On macOS/Linux:
+source venv/bin/activate
+# On Windows:
+# venv\Scripts\activate
+Install dependencies:
+
+pip install --upgrade pip
+pip install langchain langchain-chroma langchain-google-vertexai chromadb pandas tqdm loguru
+3️⃣ Authenticate with Google Cloud
+# Login to your Google Cloud account
+gcloud auth application-default login
+
+# Set your quota project (IMPORTANT!)
+gcloud auth application-default set-quota-project hackathon-cloudrun
+
+# Verify your configuration
+gcloud config list
+Note: Replace hackathon-cloudrun with your assigned GCP project ID
+
+4️⃣ Configure the scripts (if needed)
+The scripts are pre-configured with:
+
+Project ID: YOUR-PROJECT-ID
+Region: europe-west2 (London)
+Embedding Model: text-embedding-004
+LLM: gemini-2.5-flash
+If you need to change these, edit the configuration section in src/query_vertexMMR.py or src/run_chroma_google.py.
+
+5️⃣ Run your first query!
+python src/query_vertex_MMR.py
+This will run example queries and show you how the RAG system works.
+
+📂 Repository Structure
+starter-repo/
+├── chroma_langchain_db/            # Pre-built ChromaDB vector store
+│   ├── chroma.sqlite3              # SQLite database
+│   └── [vector data files]         # Embeddings and indices
+├── src/                            # Source code
+│   ├── query_vertexAI.py          # Query the RAG system using Gemini
+│   └── run_chroma_google.py       # Rebuild vector store with custom settings
+├── requirements.txt                # Python dependencies
+└── README.md                       # This file
+🎯 Usage Guide
+Querying the RAG System
+The main script src/query_vertexAI.py demonstrates a complete RAG pipeline:
+
+python src/query_vertex_MMR.py
+Example queries included:
+
+"What is the general sentiment regarding the future of AI in the provided articles?"
+"Are there any podcasts that discuss renewable energy policy?"
+"Based on the context, what were the primary drivers of inflation mentioned in September 2025?"
+Customize your queries by editing the test_queries list in the script or by modifying the query_economist_data() function.
+
+Rebuilding the Vector Store
+Want to experiment with different chunking strategies? Use run_chroma_google.py:
+
+python src/run_chroma_google.py
+Configurable parameters:
+
+CHUNK_SIZE = 1500        # Characters per chunk
+CHUNK_OVERLAP = 150      # Character overlap between chunks
+What it does:
+
+Loads articles and podcasts from CSV files
+Combines and preprocesses the data
+Chunks the text using RecursiveCharacterTextSplitter
+Generates embeddings using Vertex AI
+Stores everything in ChromaDB
+Runs a test query to verify
+⚠️ Warning: This will delete and rebuild the entire vector store!
+
+🧪 Experimentation Ideas
+Here are some ways to customize and improve the system:
+
+1. Prompt Engineering
+Modify the prompt template in src/query_vertex_MMR.py (lines 54-69) to change how the AI responds:
+
+prompt_template = """
+Your custom instructions here...
+"""
+2. Adjust Retrieval Settings
+Change how many documents are retrieved (line 80):
+
+search_kwargs={"k": 7}  # Try different values: 3, 5, 10, etc.
+3. Chunking Strategies
+Experiment with different chunk sizes in src/run_chroma_google.py:
+
+Smaller chunks (500) for more precise retrieval
+Larger chunks (2000) for more context
+Different overlap values for continuity
+Combine with keyword (BM25) search!!!
+Semantic (LLM) chunking is experimental but promising
+4. LLM Parameters
+Adjust temperature and token limits in src/query_vertexAI.py (lines 39-40):
+
+temperature=0.1,          # Higher = more creative, lower = more focused
+max_output_tokens=1024,   # Adjust response length
+5. Different Search Types
+Try different retrieval methods:
+
+similarity (default): Cosine similarity
+mmr: Maximum Marginal Relevance (diverse results)
+similarity_score_threshold: Filter by score
+🔍 Understanding the Output
+When you run a query, you'll see:
+
+ANSWER: The synthesized response from Gemini based on retrieved context
+SOURCES USED: Details about the retrieved documents:
+Title: Article or podcast name
+Type: "article" or "podcast"
+Date: Publication date
+Preview: First 100 characters of the retrieved chunk
+This helps you understand what information the AI used to generate its answer.
+
+🐛 Troubleshooting
+Authentication Issues
+Error: Could not automatically determine credentials
+
+Solution:
+
+gcloud auth application-default login
+gcloud auth application-default set-quota-project <YOUR PROJECT ID>
+Quota Errors
+Error: 429 Resource exhausted or quota exceeded
+
+Solution:
+
+Wait a few minutes and try again
+Reduce batch size if rebuilding the index
+Contact hackathon organizers if persistent
+Missing Data Files
+Error: FileNotFoundError: articles_sep2025.csv
+
+Solution:
+
+Download the CSV files from the GCP bucket (credentials provided separately)
+Place them in the data/ directory
+ChromaDB Issues
+Error: Vector store not loading or corrupted
+
+Solution:
+
+# Rebuild the vector store from scratch
+python src/run_chroma_google.py
+Import Errors
+Error: ModuleNotFoundError: No module named 'langchain'
+
+Solution:
+
+pip install langchain langchain-chroma langchain-google-vertexai chromadb pandas tqdm loguru
+📚 Key Concepts
+RAG (Retrieval-Augmented Generation)
+A technique that combines information retrieval with generative AI. Instead of relying solely on the LLM's training data, RAG:
+
+Retrieves relevant documents from a database
+Passes them as context to the LLM
+Generates responses based on that context
+Vector Embeddings
+Text is converted into high-dimensional vectors that capture semantic meaning. Similar content has similar vectors, enabling semantic search.
+
+Chunking
+Breaking long documents into smaller pieces for better retrieval precision and to fit within LLM context limits.

@@ -1,0 +1,15 @@
+# Environment
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Output
+output/
+*.mp3
+
+# Virtual environment
+venv/
+env/
