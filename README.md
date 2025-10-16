@@ -1,5 +1,7 @@
 # 🎙️ Economist AI Podcast Generator
 
+Presentation: https://eat-ascii-15413645.figma.site/
+
 **Hackathon Project**: Voice-based AI system that creates personalized podcasts from The Economist's content using RAG, Vertex AI, and ElevenLabs.
 
 ## 🎯 Overview
